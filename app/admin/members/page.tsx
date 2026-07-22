@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useAccount } from "wagmi";
 import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getApi, type MemberRow, type Role, type MembershipTier } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +22,7 @@ import {
   DeniedState,
   safeErrorMessage,
 } from "@/components/ui/api-states";
+import { UsersRound } from "lucide-react";
 import { usePagination } from "@/lib/hooks/usePagination";
 import {
   applyOptimisticRole,
@@ -544,8 +546,31 @@ export default function MembersPage() {
               />
             ) : !allFetchedMembers?.length ? (
               <EmptyState
+                icon={<UsersRound className="h-5 w-5" aria-hidden="true" />}
                 title="No members yet"
-                message="No members have been added to this community."
+                message={
+                  <>
+                    This community does not have any members yet. Share the
+                    onboarding link or review the community settings to get the
+                    first members connected.
+                  </>
+                }
+                actions={
+                  <>
+                    <Link
+                      href="/admin/settings"
+                      className={buttonVariants({ size: "sm" })}
+                    >
+                      Review community settings
+                    </Link>
+                    <Link
+                      href="/dashboard"
+                      className={buttonVariants({ size: "sm", variant: "outline" })}
+                    >
+                      Open member dashboard
+                    </Link>
+                  </>
+                }
               />
              ) : (
                <div className="space-y-4">

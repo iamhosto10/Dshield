@@ -19,6 +19,7 @@ function StateShell({
   tone,
   title,
   message,
+  icon,
   actions,
   role,
   ariaLive = "polite",
@@ -27,7 +28,8 @@ function StateShell({
 }: {
   tone: "loading" | "empty" | "error" | "denied"
   title?: string
-  message: string
+  message: ReactNode
+  icon?: ReactNode
   actions?: ReactNode
   role?: "status" | "alert" | "note"
   ariaLive?: "polite" | "assertive"
@@ -48,6 +50,7 @@ function StateShell({
       aria-busy={ariaBusy}
       className={cn("rounded-md border p-4 space-y-2", toneClass, className)}
     >
+      {icon && <div className="flex items-center text-muted-foreground">{icon}</div>}
       {title && (
         <div
           className={cn(
@@ -112,10 +115,12 @@ export function ErrorState({
 export function EmptyState({
   title = "Nothing here yet",
   message = "There is no data to show right now.",
+  icon,
   actions
 }: {
   title?: string
-  message?: string
+  message?: ReactNode
+  icon?: ReactNode
   actions?: ReactNode
 }) {
   return (
@@ -123,6 +128,7 @@ export function EmptyState({
       tone="empty"
       title={title}
       message={message}
+      icon={icon}
       role="status"
       actions={actions}
     />
